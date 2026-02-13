@@ -1,0 +1,39 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Case data (confidential)
+cases/
+Depos/
+output/
+
+# Input files (depositions may be confidential)
+input/*.pdf
+
+# Claude Code
+.claude/
+
+# Environment
+.env*
+
+# Word docs
+*.docx
+
+# Temp files
+*.tmp
+*.log
