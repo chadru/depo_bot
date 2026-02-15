@@ -6,7 +6,7 @@ This guide walks you through using the deposition analysis system step by step.
 
 ## Prerequisites
 
-1. **Python 3.8+** installed
+1. **Python 3.9+** installed
 2. **Required Python packages:**
    ```bash
    pip install pdfplumber tiktoken

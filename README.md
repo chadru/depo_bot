@@ -111,7 +111,7 @@ Example output from a deposition analysis (anonymized):
 
 ## Requirements
 
-- Python 3.8+
+- Python 3.9+
 - pdfplumber
 - tiktoken
 - python-docx
