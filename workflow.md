@@ -49,12 +49,11 @@ cases/smith_v_jones/
 
 ### 1.3 Run the PDF Chunker
 
-From the `scripts/` directory, run:
+From the repository root, run:
 
 ```bash
-cd scripts
-python3 pdf_chunker.py ../cases/smith_v_jones/input/smith_deposition.pdf \
-    --output-dir ../cases/smith_v_jones/output/chunks
+python3 scripts/pdf_chunker.py cases/smith_v_jones/input/smith_deposition.pdf \
+    --output-dir cases/smith_v_jones/output/chunks
 ```
 
 **Options:**
@@ -73,21 +72,21 @@ cases/smith_v_jones/output/chunks/
 
 ### 1.4 Fill Out Case Context
 
-1. Copy `templates/case_context_template.md` to your working folder
+1. Copy `templates/case_context_template.md` to your case `output/` folder
 2. Fill out all sections:
    - Case information
    - Your position (plaintiff/defense)
    - Key issues in dispute
    - Claims and defenses
    - Witness background
-3. Save as `case_context.md`
+3. Save as `cases/smith_v_jones/output/case_context.md`
 
 ### 1.5 (Optional) Prepare Prior Documents
 
 If you have documents to cross-reference:
-1. Copy `templates/prior_docs_template.md`
+1. Copy `templates/prior_docs_template.md` to your case `output/` folder
 2. Add relevant excerpts from prior statements, documents, etc.
-3. Save as `prior_docs.md`
+3. Save as `cases/smith_v_jones/output/prior_docs.md`
 
 ---
 
@@ -99,9 +98,9 @@ Run the following 5 agents **in parallel** (they don't depend on each other):
 
 Provide each agent with:
 1. The agent's system prompt (from `agents/` folder)
-2. Your completed `case_context.md`
-3. All deposition chunks
-4. (Optional) `prior_docs.md`
+2. Your completed `cases/smith_v_jones/output/case_context.md`
+3. All deposition chunks in `cases/smith_v_jones/output/chunks/`
+4. (Optional) `cases/smith_v_jones/output/prior_docs.md`
 
 ### Agent Execution
 
@@ -117,6 +116,7 @@ Provide each agent with:
 
 ```python
 import anthropic
+import glob
 
 client = anthropic.Anthropic()
 
@@ -124,12 +124,14 @@ client = anthropic.Anthropic()
 with open("agents/02_impeachment_specialist.md") as f:
     system_prompt = f.read()
 
-with open("case_context.md") as f:
+CASE_OUTPUT_DIR = "cases/smith_v_jones/output"
+
+with open(f"{CASE_OUTPUT_DIR}/case_context.md") as f:
     case_context = f.read()
 
 # Load all chunks
 chunks = []
-for chunk_file in sorted(glob.glob("output/chunks/*.txt")):
+for chunk_file in sorted(glob.glob(f"{CASE_OUTPUT_DIR}/chunks/*.txt")):
     with open(chunk_file) as f:
         chunks.append(f.read())
 
@@ -162,7 +164,7 @@ print(message.content[0].text)
 ```bash
 # In Claude Code, you can reference the files directly
 claude "Using the system prompt in agents/02_impeachment_specialist.md,
-analyze the deposition in output/chunks/ with the context in case_context.md"
+analyze the deposition in cases/smith_v_jones/output/chunks/ with the context in cases/smith_v_jones/output/case_context.md"
 ```
 
 ### Run These 5 Agents (Parallel)
@@ -175,7 +177,7 @@ analyze the deposition in output/chunks/ with the context in case_context.md"
 | Credibility Analyst | chunks + context | `credibility_report.md` |
 | Cross-Examination Strategist | chunks + context | `cross_exam_plan.md` |
 
-Save each output to the `output/` folder.
+Save each output to `cases/smith_v_jones/output/`.
 
 ---
 
@@ -187,13 +189,13 @@ After all 5 parallel agents complete:
 
 Provide:
 1. The senior attorney system prompt (`agents/01_senior_litigation_attorney.md`)
-2. Your `case_context.md`
+2. Your `cases/smith_v_jones/output/case_context.md`
 3. All 5 agent reports:
-   - `impeachment_report.md`
-   - `fact_analysis.md`
-   - `legal_analysis.md`
-   - `credibility_report.md`
-   - `cross_exam_plan.md`
+   - `cases/smith_v_jones/output/impeachment_report.md`
+   - `cases/smith_v_jones/output/fact_analysis.md`
+   - `cases/smith_v_jones/output/legal_analysis.md`
+   - `cases/smith_v_jones/output/credibility_report.md`
+   - `cases/smith_v_jones/output/cross_exam_plan.md`
 
 ### Example Prompt
 
@@ -202,27 +204,27 @@ Using the system prompt in agents/01_senior_litigation_attorney.md,
 synthesize the following analysis reports and generate a strategic memo:
 
 [Case Context]
-{paste case_context.md}
+{paste cases/smith_v_jones/output/case_context.md}
 
 [Impeachment Report]
-{paste impeachment_report.md}
+{paste cases/smith_v_jones/output/impeachment_report.md}
 
 [Fact Analysis]
-{paste fact_analysis.md}
+{paste cases/smith_v_jones/output/fact_analysis.md}
 
 [Legal Analysis]
-{paste legal_analysis.md}
+{paste cases/smith_v_jones/output/legal_analysis.md}
 
 [Credibility Report]
-{paste credibility_report.md}
+{paste cases/smith_v_jones/output/credibility_report.md}
 
 [Cross-Examination Plan]
-{paste cross_exam_plan.md}
+{paste cases/smith_v_jones/output/cross_exam_plan.md}
 ```
 
 ### Output
 
-Save the strategic memo as `output/strategic_memo.md`
+Save the strategic memo as `cases/smith_v_jones/output/strategic_memo.md`
 
 ---
 
@@ -255,7 +257,7 @@ The Word document includes:
 
 ### Start with the Strategic Memo
 
-The `strategic_memo.md` provides:
+The `cases/smith_v_jones/output/strategic_memo.md` provides:
 - Executive summary of key findings
 - Prioritized attack vectors
 - Recommended hearing strategy

@@ -22,8 +22,12 @@ cases/
 Depos/
 output/
 
-# Input files (depositions may be confidential)
-input/*.pdf
+# Input files (depositions and related materials may be confidential)
+input/
+
+# Case context files can contain sensitive information
+case_context.md
+prior_docs.md
 
 # Claude Code
 .claude/
